@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Cross-browser suite.
+
+  Each <test> block fixes a browser through the "browser" parameter, which BaseTest.setUp
+  receives via @Parameters. parallel="tests" runs the browser blocks concurrently while
+  keeping the methods inside one block sequential, which keeps the Grid's session count
+  predictable at (number of browsers) rather than (browsers x methods).
+
+  Intended for the Grid: mvn clean test -Pparallel,grid -Dgrid.url=http://hub:4444/wd/hub
+-->
+<suite name="Cross Browser Suite" verbose="1" parallel="tests" thread-count="3"
+       configfailurepolicy="continue">
+
+    <listeners>
+        <listener class-name="com.automation.framework.listeners.TestNGListener"/>
+        <listener class-name="com.automation.framework.listeners.AnnotationTransformer"/>
+    </listeners>
+
+    <test name="Regression - Chrome">
+        <parameter name="browser" value="chrome"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.tests.functional"/>
+            <package name="com.automation.tests.e2e"/>
+        </packages>
+    </test>
+
+    <test name="Regression - Firefox">
+        <parameter name="browser" value="firefox"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.tests.functional"/>
+            <package name="com.automation.tests.e2e"/>
+        </packages>
+    </test>
+
+    <test name="Regression - Edge">
+        <parameter name="browser" value="edge"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.tests.functional"/>
+            <package name="com.automation.tests.e2e"/>
+        </packages>
+    </test>
+
+</suite>

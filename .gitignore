@@ -1,0 +1,30 @@
+# Build output (anchored to the repository root: an unanchored "target/" or
+# "reports/" would also match source packages such as framework/reports)
+/target/
+/out/
+/bin/
+
+# Test artefacts
+/reports/
+/screenshots/
+/logs/
+/test-output/
+*.log
+
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.settings/
+.classpath
+.project
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local secrets / machine specific overrides
+src/test/resources/config/config-local.properties
+.env

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+  Smoke suite: the shortest set of tests that proves the build is worth testing further.
+  Wired into the pull-request pipeline, so it is kept under five minutes and runs
+  single-browser.
+-->
+<suite name="Smoke Suite" verbose="1" parallel="methods" thread-count="3" configfailurepolicy="continue">
+
+    <listeners>
+        <listener class-name="com.automation.framework.listeners.TestNGListener"/>
+        <listener class-name="com.automation.framework.listeners.AnnotationTransformer"/>
+    </listeners>
+
+    <test name="Smoke - Chrome" preserve-order="true">
+        <parameter name="browser" value="chrome"/>
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <packages>
+            <package name="com.automation.tests.functional"/>
+            <package name="com.automation.tests.e2e"/>
+        </packages>
+    </test>
+
+</suite>

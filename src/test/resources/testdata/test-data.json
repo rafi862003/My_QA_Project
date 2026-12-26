@@ -1,0 +1,51 @@
+[
+  {
+    "scenario": "valid-standard-user",
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "shouldSucceed": true,
+    "expectedMessage": ""
+  },
+  {
+    "scenario": "locked-out-user",
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "shouldSucceed": false,
+    "expectedMessage": "Sorry, this user has been locked out."
+  },
+  {
+    "scenario": "unknown-user",
+    "username": "no_such_user",
+    "password": "secret_sauce",
+    "shouldSucceed": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  },
+  {
+    "scenario": "wrong-password",
+    "username": "standard_user",
+    "password": "wrong_password",
+    "shouldSucceed": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  },
+  {
+    "scenario": "blank-username",
+    "username": "",
+    "password": "secret_sauce",
+    "shouldSucceed": false,
+    "expectedMessage": "Username is required"
+  },
+  {
+    "scenario": "blank-password",
+    "username": "standard_user",
+    "password": "",
+    "shouldSucceed": false,
+    "expectedMessage": "Password is required"
+  },
+  {
+    "scenario": "sql-injection-attempt",
+    "username": "' OR 1=1 --",
+    "password": "' OR 1=1 --",
+    "shouldSucceed": false,
+    "expectedMessage": "Username and password do not match any user in this service"
+  }
+]
